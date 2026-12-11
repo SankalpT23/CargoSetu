@@ -35,10 +35,18 @@ build/
 ### OS / Environment ###
 .DS_Store
 .env
-.env.*.local
+.env.*
 *.log
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
 
 ### Spring Boot Config ###
 *.properties
 *.yml
 *.yaml
+!src/main/resources/application.properties
+!src/main/resources/application-prod.properties
+!.mvn/wrapper/maven-wrapper.properties
