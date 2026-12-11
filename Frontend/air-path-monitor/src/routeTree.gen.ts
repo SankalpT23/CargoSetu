@@ -9,26 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as CustomsRouteImport } from './routes/customs'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ExporterIndexRouteImport } from './routes/exporter.index'
+import { Route as CustomsRouteImport } from './routes/customs'
 import { Route as AirlineIndexRouteImport } from './routes/airline.index'
-import { Route as ExporterIdRouteImport } from './routes/exporter.$id'
 import { Route as AirlineIdRouteImport } from './routes/airline.$id'
+import { Route as ExporterIndexRouteImport } from './routes/exporter.index'
+import { Route as ExporterIdRouteImport } from './routes/exporter.$id'
 
-const CustomsRoute = CustomsRouteImport.update({
-  id: '/customs',
-  path: '/customs',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExporterIndexRoute = ExporterIndexRouteImport.update({
-  id: '/exporter/',
-  path: '/exporter/',
+const CustomsRoute = CustomsRouteImport.update({
+  id: '/customs',
+  path: '/customs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AirlineIndexRoute = AirlineIndexRouteImport.update({
@@ -36,14 +31,19 @@ const AirlineIndexRoute = AirlineIndexRouteImport.update({
   path: '/airline/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExporterIdRoute = ExporterIdRouteImport.update({
-  id: '/exporter/$id',
-  path: '/exporter/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AirlineIdRoute = AirlineIdRouteImport.update({
   id: '/airline/$id',
   path: '/airline/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExporterIndexRoute = ExporterIndexRouteImport.update({
+  id: '/exporter/',
+  path: '/exporter/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExporterIdRoute = ExporterIdRouteImport.update({
+  id: '/exporter/$id',
+  path: '/exporter/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -110,13 +110,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/customs': {
-      id: '/customs'
-      path: '/customs'
-      fullPath: '/customs'
-      preLoaderRoute: typeof CustomsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -124,11 +117,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/exporter/': {
-      id: '/exporter/'
-      path: '/exporter'
-      fullPath: '/exporter/'
-      preLoaderRoute: typeof ExporterIndexRouteImport
+    '/customs': {
+      id: '/customs'
+      path: '/customs'
+      fullPath: '/customs'
+      preLoaderRoute: typeof CustomsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/airline/': {
@@ -138,18 +131,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AirlineIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/exporter/$id': {
-      id: '/exporter/$id'
-      path: '/exporter/$id'
-      fullPath: '/exporter/$id'
-      preLoaderRoute: typeof ExporterIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/airline/$id': {
       id: '/airline/$id'
       path: '/airline/$id'
       fullPath: '/airline/$id'
       preLoaderRoute: typeof AirlineIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exporter/': {
+      id: '/exporter/'
+      path: '/exporter'
+      fullPath: '/exporter/'
+      preLoaderRoute: typeof ExporterIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exporter/$id': {
+      id: '/exporter/$id'
+      path: '/exporter/$id'
+      fullPath: '/exporter/$id'
+      preLoaderRoute: typeof ExporterIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
